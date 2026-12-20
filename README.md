@@ -1,36 +1,47 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# Comida de Navidad PPZO
 
-## Getting Started
+Calculadora para repartir la factura de una comida entre comensales generales y
+comensales Liga Encarni (que descuentan un ahorro acumulado). Sin backend ni
+persistencia: es un sitio estático.
 
-First, run the development server:
+## Desarrollo local
+
+Requiere Node.js 22.18 o superior (los tests ejecutan TypeScript directamente).
 
 ```bash
+npm install
 npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+Abre <http://localhost:3000>.
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+## Comprobaciones
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+```bash
+npm test          # lógica de cálculo
+npm run typecheck
+npm run lint
+npm run build     # genera el sitio en out/
+```
 
-## Learn More
+## Estructura
 
-To learn more about Next.js, take a look at the following resources:
+- `src/lib/calculate-split.ts`: validación y cálculo (funciones puras).
+- `src/lib/explain.ts`: texto explicativo del reparto.
+- `src/lib/format.ts`: formato de importes.
+- `src/components/`: formulario, resultado y desglose.
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+## Reglas de redondeo
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+Los cálculos se hacen en céntimos enteros y sin redondeos intermedios. Las
+aportaciones individuales se muestran con un decimal (las mitades, hacia
+arriba); los totales, con céntimos y el signo "≈" si no son exactos.
 
-## Deploy on Vercel
+## Despliegue en Cloudflare Pages
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+Pages compila y publica al hacer push a `main`. Configuración del proyecto:
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+- Framework preset: Next.js (Static HTML Export)
+- Build command: `npm run build`
+- Build output directory: `out`
+- Versión de Node: la indica `.nvmrc`
